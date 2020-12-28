@@ -19,7 +19,7 @@ ElastiCache places redis nodes to availability zones using subnet group.
 I prefer this approach because
 - we do not need (almost) no external libraries,
 - this approach is aws-independent, and
-- we do not care about rate limits of aws api.
+- we do not need to care about rate limits of aws api.
 
 
 
