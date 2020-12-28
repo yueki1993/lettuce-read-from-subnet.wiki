@@ -8,3 +8,15 @@ In most cases applications are also deployed at multi-az, so reading from the sa
 https://github.com/lettuce-io/lettuce-core/wiki/ReadFrom-Settings
 Lettuce supports `readFrom` settings and currently they support `NEAREST` setting: accessing to the lowest latency node.
 
+
+## How to check a redis cluster node's availability zone
+### AWS' API based
+[DescribeCacheClusters](https://docs.aws.amazon.com/AmazonElastiCache/latest/APIReference/API_DescribeCacheClusters.html) would be useful for this purpose, 
+however, there may be ratelimit.
+Moreover, we need `awssdk` dependency.
+
+### Subnet based
+ElastiCache places redis nodes to availability zones using subnet group.
+
+
+
