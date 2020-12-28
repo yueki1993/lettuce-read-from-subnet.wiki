@@ -12,11 +12,16 @@ Lettuce supports `readFrom` settings and currently they support `NEAREST` settin
 ## How to check a redis cluster node's availability zone
 ### AWS' API based
 [DescribeCacheClusters](https://docs.aws.amazon.com/AmazonElastiCache/latest/APIReference/API_DescribeCacheClusters.html) would be useful for this purpose, 
-however, there may be ratelimit.
-Moreover, we need `awssdk` dependency.
+This would be bad idea because there may be ratelimit and we need elephant `awssdk` dependency.
 
 ### Subnet based
 ElastiCache places redis nodes to availability zones using subnet group.
+I prefer this approach because
+- we do not need (almost) no external libraries,
+- this approach is aws-independent, and
+- we do not care about rate limits of aws api.
+
+
 
 
 
